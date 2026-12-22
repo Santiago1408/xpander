@@ -46,7 +46,7 @@ export default function CartDrawer() {
       <svg aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
       {count > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-ink bg-white px-1 font-mono text-[11px] text-ink">{count}</span>}
     </button>}
-    {open && <div className="fixed inset-0 z-50 flex justify-end bg-ink/50" onClick={(event) => {
+    {open && <div className="fixed inset-0 z-50 flex justify-end bg-black/50" onClick={(event) => {
       if (event.target === event.currentTarget) setOpen(false);
     }} role="presentation">
       <div aria-label="Carrito de compras" aria-modal="true" className="flex h-full w-full max-w-[480px] flex-col bg-white text-ink shadow-2xl outline-none"

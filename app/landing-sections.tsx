@@ -92,7 +92,7 @@ function Body({ text, className = "" }: { text: string; className?: string }) {
 
 function CtaLink({ href, children, variant = "dark" }: { href: string; children: ReactNode; variant?: "dark" | "band" | "band-ghost" }) {
   const styles = {
-    dark: "bg-ink text-white hover:bg-[#333]",
+    dark: "bg-ink text-white hover:bg-ink-hover",
     band: "bg-band-cta-bg text-band-cta-fg hover:opacity-85",
     "band-ghost": "border border-band-fg text-band-fg hover:bg-band-fg hover:text-band",
   }[variant];
@@ -108,14 +108,14 @@ const heroTitleSizes: Record<HeroConfig["titleSize"], string> = {
 
 // The two calls to action of the cover: the first audiences, or the catalog.
 function HeroButtons({ audiences, light = false, center = false }: { audiences: string[]; light?: boolean; center?: boolean }) {
-  const solid = light ? "bg-white text-ink hover:bg-white/85" : "bg-band-cta-bg text-band-cta-fg hover:opacity-85";
-  const ghost = light ? "border border-white text-white hover:bg-white hover:text-ink" : "border border-band-fg text-band-fg hover:bg-band-fg hover:text-band";
+  const solid = light ? "bg-snow text-coal hover:bg-snow/85" : "bg-band-cta-bg text-band-cta-fg hover:opacity-85";
+  const ghost = light ? "border border-snow text-snow hover:bg-snow hover:text-coal" : "border border-band-fg text-band-fg hover:bg-band-fg hover:text-band";
   const link = (href: string, style: string, children: ReactNode) => <Link className={`xp-btn ${style}`} href={href}>{children}</Link>;
   return <div className={`grid grid-cols-2 gap-3 sm:flex sm:flex-wrap ${center ? "sm:justify-center" : ""}`}>
     {audiences.length > 0 ? <>
-      {link(audienceHref(audiences[0]), solid, <><span className="hidden sm:inline">Comprar&nbsp;</span>{titleCase(audiences[0])}</>)}
+      {link(audienceHref(audiences[0]), solid, titleCase(audiences[0]))}
       {link(audiences[1] ? audienceHref(audiences[1]) : "/catalogo", ghost,
-        audiences[1] ? <><span className="hidden sm:inline">Comprar&nbsp;</span>{titleCase(audiences[1])}</> : "Ver catálogo")}
+        audiences[1] ? titleCase(audiences[1]) : "Ver catálogo")}
     </> : link("/catalogo", `${solid} col-span-2 sm:col-span-1`, "Ver catálogo")}
   </div>;
 }
@@ -136,14 +136,14 @@ export function LandingHero({ section, title, audiences, first, framed = false }
     const height = framed ? (config.height === "medium" ? "min-h-[560px]" : "min-h-[820px]") :
       config.height === "medium" ? "min-h-[64svh] md:min-h-[70svh]" : "min-h-[calc(100svh-64px)] md:min-h-[calc(100svh-76px)]";
     return (
-      <section className={`relative isolate overflow-hidden bg-ink text-white ${gap}`} id={section.key}>
+      <section className={`relative isolate overflow-hidden bg-coal text-snow ${gap}`} id={section.key}>
         {media && <div className="absolute inset-0 -z-20"><Picture eager={first} image={media} sizes="100vw" tone="band" /></div>}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black" style={{ opacity: Math.min(85, Math.max(0, config.overlay)) / 100 }} />
         {!center && <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-black/45 to-transparent" />}
         <div className={`xp-container flex ${height} flex-col gap-7 py-[clamp(40px,6vw,88px)] ${center ? "items-center justify-center text-center" : "justify-end"}`}>
-          <div className="xp-label text-white/75">XPANDER · Bolivia</div>
+          <div className="xp-label text-snow/75">XPANDER · Bolivia</div>
           {heading}
-          <Body className={`max-w-[480px] text-lg leading-[1.55] text-white/85 ${center ? "mx-auto" : ""}`} text={section.body} />
+          <Body className={`max-w-[480px] text-lg leading-[1.55] text-snow/85 ${center ? "mx-auto" : ""}`} text={section.body} />
           {!config.hideButtons && <HeroButtons audiences={audiences} center={center} light />}
         </div>
       </section>
@@ -273,12 +273,12 @@ function Categories({ section }: { section: LandingSection }) {
           const href = categoryHref(tile);
           const image = mediaFor(tile);
           if (config.layout === "panels") {
-            const panel = <div className={`relative overflow-hidden ${config.columns === 1 ? "aspect-[16/9]" : "aspect-[5/6]"} ${index % 2 ? "bg-[#e4e4e4]" : "bg-mist"}`}>
+            const panel = <div className={`relative overflow-hidden ${config.columns === 1 ? "aspect-[16/9]" : "aspect-[5/6]"} ${index % 2 ? "bg-line" : "bg-mist"}`}>
               <Picture image={image} sizes={sizes} />
               {(tile.title || href) && <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />}
               <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 md:inset-x-6 md:bottom-6">
-                {tile.title && <span className="xp-display text-[clamp(18px,4vw,64px)] leading-none text-white [text-shadow:0_1px_24px_rgba(0,0,0,.35)]">{tile.title}</span>}
-                {href && <span className="hidden text-sm font-semibold text-white underline underline-offset-4 [text-shadow:0_1px_12px_rgba(0,0,0,.4)] sm:inline">Comprar</span>}
+                {tile.title && <span className="xp-display text-[clamp(18px,4vw,64px)] leading-none text-snow [text-shadow:0_1px_24px_rgba(0,0,0,.35)]">{tile.title}</span>}
+                {href && <span className="hidden text-sm font-semibold text-snow underline underline-offset-4 [text-shadow:0_1px_12px_rgba(0,0,0,.4)] sm:inline">Comprar</span>}
               </div>
             </div>;
             return href ? <Link className="xp-card" href={href} key={index}>{panel}</Link> : <div key={index}>{panel}</div>;
@@ -350,9 +350,9 @@ function Gallery({ section }: { section: LandingSection }) {
         <Body className="max-w-[360px] text-[15px] leading-relaxed text-graphite" text={section.body} />
       </div>}
       {pair ? <div className="grid grid-cols-2 gap-3 md:gap-5">
-        {section.media.map((image, index) => <div className={`relative aspect-[5/6] overflow-hidden ${index ? "bg-[#e4e4e4]" : "bg-mist"}`} key={image.id}>
+        {section.media.map((image, index) => <div className={`relative aspect-[5/6] overflow-hidden ${index ? "bg-line" : "bg-mist"}`} key={image.id}>
           <Picture image={image} sizes="(max-width: 768px) 100vw, 50vw" />
-          {image.altText && !image.removed && <span className="xp-display absolute inset-x-3 bottom-3 text-[clamp(18px,4vw,64px)] md:inset-x-6 md:bottom-6 leading-none text-white [text-shadow:0_1px_24px_rgba(0,0,0,.35)]">{image.altText}</span>}
+          {image.altText && !image.removed && <span className="xp-display absolute inset-x-3 bottom-3 text-[clamp(18px,4vw,64px)] md:inset-x-6 md:bottom-6 leading-none text-snow [text-shadow:0_1px_24px_rgba(0,0,0,.35)]">{image.altText}</span>}
         </div>)}
       </div> : <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-[repeat(auto-fit,minmax(300px,1fr))] sm:gap-5">
         {section.media.map((image, index) => <figure className="m-0 flex flex-col gap-4" key={image.id}>

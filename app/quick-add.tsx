@@ -46,7 +46,7 @@ export default function QuickAdd({ product }: { product: CatalogProduct }) {
         {product.variants.map((variant) => {
           const available = variantInStock(variant);
           return <button aria-label={available ? `Talla ${sizeLabel(variant)}` : `Talla ${sizeLabel(variant)}, sin existencias`}
-            className="h-10 border border-line px-1 font-mono text-xs enabled:hover:border-ink enabled:hover:bg-ink enabled:hover:text-white disabled:text-[#bdbdbd] disabled:line-through"
+            className="h-10 border border-line px-1 font-mono text-xs enabled:hover:border-ink enabled:hover:bg-ink enabled:hover:text-white disabled:text-faint disabled:line-through"
             disabled={!available} key={variant.id} onClick={() => add(variant)} type="button">{sizeLabel(variant)}</button>;
         })}
       </div>

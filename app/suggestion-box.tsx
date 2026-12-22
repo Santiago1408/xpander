@@ -80,7 +80,7 @@ export default function SuggestionBox({ id, title, body, preview = false }: {
           </label>
           {error && <p className="m-0 border-l-2 border-red-700 bg-red-50 p-3 text-sm text-red-900" role="alert">{error}</p>}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button className="xp-btn h-12 bg-ink px-8 tracking-[0.08em] text-white hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-40"
+            <button className="xp-btn h-12 bg-ink px-8 tracking-[0.08em] text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-40"
               disabled={busy || preview} type="submit">{busy ? "Enviando…" : "Enviar sugerencia"}</button>
             <p className="m-0 text-xs leading-relaxed text-graphite">Usamos tu nombre y celular solo para responderte
               (<Link className="underline underline-offset-2 hover:text-ink" href="/privacidad">privacidad</Link>).</p>

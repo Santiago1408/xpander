@@ -82,7 +82,7 @@ export default function ProductDetail({ product, siblings, knownVariantIds, qrAv
             {colors.map((item) => {
               const current = item.id === product.id;
               const style = { background: colorSwatch(item.color) ?? "conic-gradient(#141414 0 25%, #8a8a8a 0 50%, #ededed 0 75%, #5e5e5e 0)" };
-              const className = `size-10 rounded-full border-[3px] border-white ${current ? "shadow-[0_0_0_1px_#141414]" : "shadow-[0_0_0_1px_#e2e2e2] hover:shadow-[0_0_0_1px_#5e5e5e]"}`;
+              const className = `size-10 rounded-full border-[3px] border-white ${current ? "shadow-[0_0_0_1px_var(--xp-ink)]" : "shadow-[0_0_0_1px_var(--xp-ring)] hover:shadow-[0_0_0_1px_var(--xp-graphite)]"}`;
               return current ? <span aria-current="true" aria-label={titleCase(item.color)} className={className} key={item.id} style={style} title={titleCase(item.color)} /> :
                 <Link aria-label={`Ver en ${titleCase(item.color)}`} className={className} href={productHref(item)} key={item.id} style={style} title={titleCase(item.color)} />;
             })}
@@ -96,7 +96,7 @@ export default function ProductDetail({ product, siblings, knownVariantIds, qrAv
             {product.variants.map((item) => {
               const available = variantInStock(item);
               return <button aria-label={available ? `Talla ${sizeLabel(item)}` : `Talla ${sizeLabel(item)}, sin existencias`} aria-pressed={item.id === variantId}
-                className={`min-h-12 border px-2 font-mono text-[13px] disabled:cursor-not-allowed disabled:border-line disabled:bg-soft disabled:text-[#bdbdbd] disabled:line-through ${item.id === variantId ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"}`}
+                className={`min-h-12 border px-2 font-mono text-[13px] disabled:cursor-not-allowed disabled:border-line disabled:bg-soft disabled:text-faint disabled:line-through ${item.id === variantId ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"}`}
                 disabled={!available} key={item.id} onClick={() => { setVariantId(item.id); setError(""); }} type="button">{sizeLabel(item)}</button>;
             })}
           </div>
@@ -113,7 +113,7 @@ export default function ProductDetail({ product, siblings, knownVariantIds, qrAv
             <button aria-label="Añadir una unidad" className="h-full w-12 text-lg disabled:text-line" disabled={quantity >= 20}
               onClick={() => setQuantity(quantity + 1)} type="button">+</button>
           </div>
-          <button className="xp-btn h-14 flex-1 bg-ink px-4 tracking-[0.08em] text-white enabled:hover:bg-[#333] disabled:cursor-not-allowed disabled:bg-[#bdbdbd]" disabled={soldOut} onClick={add} type="button">
+          <button className="xp-btn h-14 flex-1 bg-ink px-4 tracking-[0.08em] text-white enabled:hover:bg-ink-hover disabled:cursor-not-allowed disabled:bg-faint" disabled={soldOut} onClick={add} type="button">
             {soldOut ? "Sin existencias" : variant ? `Añadir al carrito · ${formatBOB(variant.priceMinor * quantity)}` : "Elige una talla"}
           </button>
         </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./globals.css";
 import Toaster from "./toast";
 import { siteDesigner } from "./site-credits";
@@ -39,21 +38,23 @@ export const metadata: Metadata = {
   icons: { icon: "/api/brand/isotipo", apple: "/api/brand/isotipo" },
 };
 
-// Applies the visitor's saved band theme before the first paint.
-const themeScript = `try{var t=localStorage.getItem("xpander_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+// Applies the visitor's saved scheme, or the system one, before the first paint.
+// Inline in <head> so it runs before the body is drawn.
+const themeScript = `try{var t=localStorage.getItem("xpander_color_scheme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
       className={`${archivo.variable} ${plexMono.variable} h-full antialiased`}
-      data-theme="dark"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         <Toaster />
-        <Script id="xpander-theme" strategy="beforeInteractive">{themeScript}</Script>
       </body>
     </html>
   );

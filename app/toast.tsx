@@ -47,7 +47,7 @@ export default function Toaster() {
 
   return <div aria-live="polite" className="pointer-events-none fixed inset-x-3 top-3 z-[90] flex flex-col items-stretch gap-2 sm:inset-x-auto sm:right-5 sm:top-5 sm:w-[380px]">
     {items.map((item) => <div className={`pointer-events-auto flex items-start gap-3 border-l-[3px] bg-ink p-4 text-sm text-white shadow-[0_12px_40px_rgba(0,0,0,.28)] ${
-      item.kind === "error" ? "border-red-500" : item.kind === "success" ? "border-white" : "border-[#8a8a8a]"}`}
+      item.kind === "error" ? "border-red-500" : item.kind === "success" ? "border-white" : "border-graphite"}`}
       key={item.id} role={item.kind === "error" ? "alert" : "status"}>
       <svg aria-hidden="true" className={`mt-0.5 size-5 shrink-0 ${item.kind === "error" ? "text-red-400" : "text-white"}`} fill="none" stroke="currentColor"
         strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24"><path d={icons[item.kind]} /></svg>
@@ -56,7 +56,7 @@ export default function Toaster() {
         {item.action && <button className="self-start font-semibold underline underline-offset-4" onClick={() => { item.action?.onClick(); dismiss(item.id); }}
           type="button">{item.action.label}</button>}
       </div>
-      <button aria-label="Cerrar aviso" className="-m-1 inline-flex size-7 shrink-0 items-center justify-center text-[#bdbdbd] hover:text-white" onClick={() => dismiss(item.id)} type="button">
+      <button aria-label="Cerrar aviso" className="-m-1 inline-flex size-7 shrink-0 items-center justify-center text-white/60 hover:text-white" onClick={() => dismiss(item.id)} type="button">
         <svg aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>)}

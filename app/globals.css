@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
-/* XPANDER visual system: editorial and monochrome. The theme only changes the
-   "band" surfaces (hero, video, footer): dark bands by default, light on request. */
-:root {
+/* XPANDER visual system: editorial and monochrome. Light by default, with a full
+   dark scheme. The "band" surfaces (hero, video, footer) stay dark in both: deep
+   black on the dark page so they still read as a separate band. */
+:root, [data-theme="light"] {
+  color-scheme: light;
   --xp-ink: #141414;
+  --xp-ink-hover: #333333;
   --xp-graphite: #5e5e5e;
   --xp-body: #3d3d3d;
+  --xp-faint: #bdbdbd;
   --xp-mist: #ededed;
   --xp-line: #e2e2e2;
+  --xp-ring: #e2e2e2;
   --xp-soft: #f3f3f3;
   --xp-white: #ffffff;
+  --xp-logo-filter: none;
 
   --band: #141414;
   --band-fg: #ffffff;
@@ -23,23 +29,37 @@
   --band-outline: #333333;
 }
 
-:root[data-theme="light"] {
-  --band: #f3f3f3;
-  --band-fg: #141414;
-  --band-muted: #5e5e5e;
-  --band-body: #3d3d3d;
-  --band-line: #e2e2e2;
-  --band-media: #ffffff;
-  --band-cta-bg: #141414;
-  --band-cta-fg: #ffffff;
-  --band-logo-filter: none;
-  --band-outline: #d0d0d0;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --xp-ink: #f2f2f2;
+  --xp-ink-hover: #d4d4d4;
+  --xp-graphite: #a3a3a3;
+  --xp-body: #cfcfcf;
+  --xp-faint: #4d4d4d;
+  --xp-mist: #1e1e1e;
+  --xp-line: #2c2c2c;
+  --xp-ring: #5e5e5e;
+  --xp-soft: #181818;
+  --xp-white: #0f0f0f;
+  --xp-logo-filter: brightness(0) invert(1);
+
+  --band: #050505;
+  --band-line: #262626;
+  --band-media: #161616;
+  --band-outline: #262626;
 }
 
 @theme inline {
+  /* "white" is the page surface and "ink" the text on it, so both flip with the
+     theme. Text that sits on photos or video uses the fixed "snow" and "coal". */
+  --color-white: var(--xp-white);
+  --color-snow: #ffffff;
+  --color-coal: #141414;
   --color-ink: var(--xp-ink);
+  --color-ink-hover: var(--xp-ink-hover);
   --color-graphite: var(--xp-graphite);
   --color-body: var(--xp-body);
+  --color-faint: var(--xp-faint);
   --color-mist: var(--xp-mist);
   --color-line: var(--xp-line);
   --color-soft: var(--xp-soft);
@@ -96,11 +116,22 @@
   filter: var(--band-logo-filter);
 }
 
+/* The black wordmark on the page surface; turns white on the dark page. */
+@utility xp-logo {
+  filter: var(--xp-logo-filter);
+}
+
 body {
   background: var(--xp-white);
   color: var(--xp-ink);
   font-family: var(--font-sans);
+  transition: background-color 0.2s, color 0.2s;
 }
+
+/* The theme button shows the moon on the light page and the sun on the dark one. */
+.xp-theme-sun { display: none; }
+[data-theme="dark"] .xp-theme-sun { display: block; }
+[data-theme="dark"] .xp-theme-moon { display: none; }
 
 .xp-marquee {
   display: flex;

@@ -191,7 +191,7 @@ export default function CatalogShop({ products }: { products: CatalogProduct[] }
               const swatch = colorSwatch(value);
               const selected = color === value;
               return <button aria-label={titleCase(value)} aria-pressed={selected} key={value} title={titleCase(value)}
-                className={`size-8 rounded-full border-2 border-white ${selected ? "shadow-[0_0_0_1px_#141414]" : "shadow-[0_0_0_1px_#e2e2e2] hover:shadow-[0_0_0_1px_#5e5e5e]"}`}
+                className={`size-8 rounded-full border-2 border-white ${selected ? "shadow-[0_0_0_1px_var(--xp-ink)]" : "shadow-[0_0_0_1px_var(--xp-ring)] hover:shadow-[0_0_0_1px_var(--xp-graphite)]"}`}
                 onClick={() => update({ color: selected ? "" : value })}
                 style={{ background: swatch ?? "conic-gradient(#141414 0 25%, #8a8a8a 0 50%, #ededed 0 75%, #5e5e5e 0)" }} type="button" />;
             })}

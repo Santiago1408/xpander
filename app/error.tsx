@@ -13,7 +13,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
     <div className="xp-container flex flex-1 flex-col justify-center gap-8 py-20">
       <Link aria-label="Inicio de XPANDER" className="self-start" href="/">
         {/* eslint-disable-next-line @next/next/no-img-element -- store logo from /api/brand */}
-        <img alt="XPANDER" className="h-6 w-auto" src="/api/brand/logotipo" />
+        <img alt="XPANDER" className="xp-logo h-6 w-auto" src="/api/brand/logotipo" />
       </Link>
       <div className="flex flex-col gap-4">
         <span className="font-mono text-xs uppercase tracking-[0.12em] text-graphite">Algo falló</span>
@@ -21,7 +21,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
         <p className="m-0 max-w-md text-lg text-body">Vuelve a intentarlo en unos segundos. Tu carrito sigue guardado en este dispositivo.</p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <button className="inline-flex h-12 items-center bg-ink px-6 text-sm font-semibold uppercase tracking-[0.04em] text-white hover:bg-[#333]" onClick={() => retry()} type="button">Reintentar</button>
+        <button className="inline-flex h-12 items-center bg-ink px-6 text-sm font-semibold uppercase tracking-[0.04em] text-white hover:bg-ink-hover" onClick={() => retry()} type="button">Reintentar</button>
         <Link className="inline-flex h-12 items-center border border-ink px-6 text-sm font-semibold uppercase tracking-[0.04em] hover:bg-ink hover:text-white" href="/">Ir al inicio</Link>
       </div>
     </div>

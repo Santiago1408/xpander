@@ -253,9 +253,9 @@ export default function CheckoutFlow({ products, layout, onClose }: {
 
   const drawer = layout === "drawer";
   const heading = drawer ? "xp-display m-0 text-[28px] leading-none" : "xp-display m-0 text-[clamp(36px,5vw,72px)] leading-[0.95]";
-  const primary = "xp-btn h-14 w-full bg-ink tracking-[0.08em] text-white hover:bg-[#333] disabled:cursor-not-allowed disabled:opacity-40";
+  const primary = "xp-btn h-14 w-full bg-ink tracking-[0.08em] text-white hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-40";
   const choice = (selected: boolean) => `flex w-full items-start gap-3.5 border bg-white p-4 text-left ${selected ? "border-ink" : "border-line hover:border-graphite"}`;
-  const dot = (selected: boolean) => `mt-0.5 size-[18px] shrink-0 rounded-full ${selected ? "border-[6px] border-ink" : "border border-[#9a9a9a]"}`;
+  const dot = (selected: boolean) => `mt-0.5 size-[18px] shrink-0 rounded-full ${selected ? "border-[6px] border-ink" : "border border-graphite"}`;
 
   const pendingPanel = savedOrders.filter((order) => order.id !== receipt?.id).length > 0 && <div className="border border-line p-4 text-sm">
     <p className="m-0 font-semibold">Pedidos en seguimiento</p>
@@ -432,7 +432,7 @@ export default function CheckoutFlow({ products, layout, onClose }: {
         </ol>
       </section>
       <form className="flex flex-col gap-3 border-t border-line pt-5" onSubmit={(event) => void uploadProof(event)}>
-        <label className={`flex cursor-pointer flex-col items-center gap-2 border border-dashed p-6 text-center ${proofFile ? "border-ink bg-soft" : "border-[#bdbdbd] hover:border-ink"}`}>
+        <label className={`flex cursor-pointer flex-col items-center gap-2 border border-dashed p-6 text-center ${proofFile ? "border-ink bg-soft" : "border-faint hover:border-ink"}`}>
           <svg aria-hidden="true" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
           <span className="text-sm font-semibold">{proofFile ? proofFile.name : "Adjuntar comprobante"}</span>
           <span className="text-xs text-graphite">{proofFile ? "Toca para cambiar el archivo" : "PNG, JPEG o PDF de hasta 8 MB"}</span>
@@ -451,7 +451,7 @@ export default function CheckoutFlow({ products, layout, onClose }: {
       receipt.paymentStatus === "verified" ? "Pago verificado" : "Comprobante recibido";
     content = <div className="flex flex-col gap-5">
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-      <img alt="" className="w-12" src="/api/brand/isotipo" />
+      <img alt="" className="xp-logo w-12" src="/api/brand/isotipo" />
       <div className="flex flex-col gap-1.5">
         <span className="xp-label text-graphite">Pedido {receipt.number}</span>
         <h2 className={heading}>{title}</h2>
@@ -484,7 +484,7 @@ export default function CheckoutFlow({ products, layout, onClose }: {
     <ol aria-label="Pasos de la compra" className="m-0 grid list-none grid-cols-4 gap-2 p-0">
       {steps.map((name, index) => <li key={name}>
         <div className={`h-0.5 ${index <= stepIndex ? "bg-ink" : "bg-line"}`} />
-        <span aria-current={index === stepIndex ? "step" : undefined} className={`mt-2 block text-[12px] ${index === stepIndex ? "font-semibold" : index < stepIndex ? "" : "text-[#757575]"}`}>
+        <span aria-current={index === stepIndex ? "step" : undefined} className={`mt-2 block text-[12px] ${index === stepIndex ? "font-semibold" : index < stepIndex ? "" : "text-graphite"}`}>
           <span className="font-mono">0{index + 1}</span> {name}
         </span>
       </li>)}

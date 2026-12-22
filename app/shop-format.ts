@@ -30,13 +30,10 @@ export function styleHref(value: string) {
   return `/catalogo?estilo=${encodeURIComponent(value)}`;
 }
 
-// Public audiences and styles registered in the catalog, as in the design's menu.
+// Only the main audiences go in the menu; styles stay in the catalog filters so the bar never overflows.
 export function catalogNav(products: CatalogProduct[]): NavItem[] {
-  const { audiences, styles } = catalogTerms(products);
-  return [
-    ...audiences.map((value) => ({ label: titleCase(value), href: audienceHref(value) })),
-    ...styles.map((value) => ({ label: titleCase(value), href: styleHref(value) })),
-  ].slice(0, 6);
+  return catalogTerms(products).audiences.slice(0, 3)
+    .map((value) => ({ label: titleCase(value), href: audienceHref(value) }));
 }
 
 export function brandHref(value: string) {
